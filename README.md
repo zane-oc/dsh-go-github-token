@@ -4,19 +4,19 @@
 
 Store a GitHub personal access token once on your phone, then let **every model in every conversation** call the GitHub REST API through a single `github_api` tool.
 
-This is a native plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and its phone app **dsh-go**. The token is entered through a capsule above the composer, the status lives in a native panel, and the tool itself is registered at the host level, so it is available in any session, with any agent preset, on any model.
+This is a native plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and its phone app **dsh-go**. The token is entered inside a panel on the conversation details **Plugins** tab — nothing is added above the composer and the plugin never asks for clipboard or draft access — and the tool itself is registered at the host level, so it is available in any session, with any agent preset, on any model.
 
 ## Why it is built this way
 
 - **One token, every conversation.** The value is stored as the `GITHUB_TOKEN` credential in the device credential store (`~/.dsh/.credentials.yaml`, mode `0600`). It never appears in configuration or in the session log, and a new session picks it up without any setup.
 - **The model never sees the secret.** It only sees the tool. The plugin resolves the token per call, so rotating it takes effect immediately and no restart is needed.
-- **A token-shaped string or nothing.** The capsule accepts a whole `ghp_…` / `github_pat_…` token from the composer draft or the clipboard; ordinary prose is never sent to GitHub as a candidate token.
+- **Validate before saving.** The panel checks the token shape, then calls `GET /user`; only a token GitHub accepts is stored. Nothing is ever sent to GitHub as a "candidate credential" otherwise.
 - **Fail closed with advice.** Without a token, `github_api` refuses to call GitHub and returns an instruction the model can relay to you, instead of an anonymous request that silently loses scopes.
 
 ## Requirements
 
 - DeepSeek Harness `>=0.2.1-rc.2 <0.3.0` or `>=0.3.0-alpha.1 <0.4.0` (built and checked against `0.3.0-rc.1`).
-- For the token capsule and panel: the dsh-go app with the native plugin bridge (`/etc/dsh-app/runtime.json` present, bridge `0.4.0`), checked against app `1.9.2`.
+- For the token panel with an editable field: the dsh-go app with the native plugin bridge (`/etc/dsh-app/runtime.json` present, bridge `0.4.0`) and view v2 support; checked against app `1.9.2`. Older apps keep a read-only panel.
 - On a plain Harness profile (web or desktop) the `github_api` tool still works; only the native token UI is absent, so set `GITHUB_TOKEN` in the credential store or the environment yourself.
 
 ## Install
@@ -26,16 +26,16 @@ git clone https://github.com/zane-oc/dsh-go-github-token.git
 dsh plugin --profile web add ./dsh-go-github-token
 ```
 
-The install links the directory into the profile, so do not move or delete the clone afterwards. A new bundle takes effect when the profile recomposes; if the capsule does not show up, restart the engine once (dsh-go: **Engine** page → restart). Python is not required.
+The install links the directory into the profile, so do not move or delete the clone afterwards. A new bundle takes effect when the profile recomposes; if the panel does not show up, restart the engine once (dsh-go: **Engine** page → restart). Python is not required.
 
 ## Save the token
 
 1. Create a personal access token on GitHub: a classic token with `repo` and `read:org`, or a fine-grained token scoped to the repositories you want.
-2. Copy it. Do not paste it into the chat and send it.
-3. Tap **GitHub** (zh: **GitHub 令牌**) above the composer. The plugin reads the composer draft, else the clipboard, validates it with `GET /user`, and only then stores it. You get `Saved · <login>`.
-4. If the token was pasted into the composer, delete that line yourself: the app has no effect that clears a draft, and the plugin deliberately does not pretend to clear it.
+2. Open the conversation details, switch to the **Plugins** tab, and open **GitHub token** (also reachable from **All features**).
+3. Paste the token into the field and tap **Save token**. The plugin validates it with `GET /user` and stores it only when GitHub accepts it; the field is cleared afterwards and the panel shows `Connected · <login>`.
+4. Never paste the token into the chat itself — the conversation log is not the credential store.
 
-Open the **GitHub token** panel from the conversation details **Plugins** tab, from **All features**, or from the **+** menu (**Token**). It shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account and where the token is stored, and offers **Test connection** and a confirm-protected **Clear token**.
+The same panel shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account and where the token is stored, and offers **Test connection** and a confirm-protected **Clear token**. Editable panel fields need dsh-go with view v2; on an older app the panel stays read-only and says so.
 
 ## Use it
 
@@ -64,8 +64,8 @@ Returns `status`, `ok`, the parsed `data` (or raw `text` for non-JSON responses)
 ## Security notes
 
 - The token is stored in the harness credential store, not in `cordis.patch.yml`, not in this repository, and not in the conversation log.
-- The plugin reads the clipboard or composer draft only when you tap the capsule, once, and never writes the value back to the UI.
-- The app has no password-style input, so the token is briefly visible while it sits in the composer or in a clipboard preview. Copy-and-tap is the intended flow.
+- The plugin declares no clipboard or draft access at all; the only token it ever sees is the one you type or paste into its panel field, and it is cleared from the field after saving.
+- The app has no password-style input, so treat the token field like any other text field: paste, save, done.
 - **Clear token** removes the credential; models in every conversation then fail closed until you save a new one.
 
 ## Limits
