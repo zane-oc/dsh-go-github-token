@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文**
 
+[![npm](https://img.shields.io/npm/v/dsh-go-github-token.svg)](https://www.npmjs.com/package/dsh-go-github-token)
+
 在手机上存一次 GitHub 个人访问令牌，之后**任何模型、任何对话**都能通过一个 `github_api` 工具调用 GitHub REST API。
 
 这是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 及其手机 App **dsh-go** 的原生插件：令牌在对话详情页「插件」页签的面板里录入，输入框上方不加任何东西，插件也不申请剪贴板或草稿权限；工具本身注册在主机层，所以任何会话、任何 Agent 预设、任何模型都能用。
@@ -26,7 +28,13 @@ git clone https://github.com/zane-oc/dsh-go-github-token.git
 dsh plugin --profile web add ./dsh-go-github-token
 ```
 
-安装是把目录链接进 profile，之后不要移动或删除这个克隆目录。新 bundle 在 profile 重新组合时生效；如果面板没有出现，重启一次引擎（dsh-go：「引擎」页 → 重启）。
+安装是把目录链接进 profile，之后不要移动或删除这个克隆目录。npm 上也有官方发布版：
+
+```sh
+dsh plugin --profile web add dsh-go-github-token
+```
+
+内容与仓库一致：`lib/index.js`、`cordis.patch.yml`、两篇 README、`LICENSE`、`package.json`。新 bundle 在 profile 重新组合时生效；如果面板没有出现，重启一次引擎（dsh-go：「引擎」页 → 重启）。
 
 ## 保存令牌
 

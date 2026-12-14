@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+[![npm](https://img.shields.io/npm/v/dsh-go-github-token.svg)](https://www.npmjs.com/package/dsh-go-github-token)
+
 Store a GitHub personal access token once on your phone, then let **every model in every conversation** call the GitHub REST API through a single `github_api` tool.
 
 This is a native plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and its phone app **dsh-go**. The token is entered inside a panel on the conversation details **Plugins** tab — nothing is added above the composer and the plugin never asks for clipboard or draft access — and the tool itself is registered at the host level, so it is available in any session, with any agent preset, on any model.
@@ -26,7 +28,13 @@ git clone https://github.com/zane-oc/dsh-go-github-token.git
 dsh plugin --profile web add ./dsh-go-github-token
 ```
 
-The install links the directory into the profile, so do not move or delete the clone afterwards. A new bundle takes effect when the profile recomposes; if the panel does not show up, restart the engine once (dsh-go: **Engine** page → restart). Python is not required.
+The install links the directory into the profile, so do not move or delete the clone afterwards. There is a published package too:
+
+```sh
+dsh plugin --profile web add dsh-go-github-token
+```
+
+It contains the same six files: `lib/index.js`, `cordis.patch.yml`, both READMEs, `LICENSE` and `package.json`. A new bundle takes effect when the profile recomposes; if the panel does not show up, restart the engine once (dsh-go: **Engine** page → restart). Python is not required.
 
 ## Save the token
 
