@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A phone panel saving a GitHub token that calls the GitHub API">
+  <g fill="none" stroke="#6C7BA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="36" width="150" height="228" rx="22"/>
+    <line x1="122" y1="56" x2="156" y2="56"/>
+    <rect x="88" y="92" width="102" height="64" rx="14" stroke="#4D6BFE"/>
+    <path d="M112 156 L106 172 L130 156"/>
+  </g>
+  <g fill="#4D6BFE">
+    <circle cx="113" cy="124" r="5"/>
+    <circle cx="139" cy="124" r="5"/>
+    <circle cx="165" cy="124" r="5"/>
+  </g>
+  <g fill="none" stroke="#9AA7C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11">
+    <line x1="220" y1="150" x2="440" y2="150"/>
+  </g>
+  <g fill="none" stroke="#9AA7C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M438 142 L456 150 L438 158"/>
+  </g>
+  <g fill="none" stroke="#6C7BA8" stroke-width="3" stroke-linecap="round">
+    <line x1="500" y1="94" x2="500" y2="206"/>
+    <path d="M514 150 C540 150 558 150 582 150"/>
+    <circle cx="500" cy="80" r="14"/>
+    <circle cx="500" cy="220" r="14"/>
+  </g>
+  <circle cx="596" cy="150" r="14" fill="#4D6BFE" stroke="#4D6BFE" stroke-width="3"/>
+</svg>
