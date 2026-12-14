@@ -35,7 +35,7 @@ The install links the directory into the profile, so do not move or delete the c
 3. Paste the token into the field and tap **Save token**. The plugin validates it with `GET /user` and stores it only when GitHub accepts it; the field is cleared afterwards and the panel shows `Connected · <login>`.
 4. Never paste the token into the chat itself — the conversation log is not the credential store.
 
-The same panel shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account and where the token is stored, and offers **Test connection** and a confirm-protected **Clear token**. Editable panel fields need dsh-go with view v2; on an older app the panel stays read-only and says so.
+The same panel shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account, where the token is stored, and **how many REST calls are left in the current hour** (for example `4,321 / 5,000`, with the reset time). The quota comes from `GET /rate_limit`, which does not spend quota, and refreshes when you open the panel, save a token, or run **Test connection**. It also offers a confirm-protected **Clear token**. Editable panel fields need dsh-go with view v2; on an older app the panel stays read-only and says so.
 
 ## Use it
 
@@ -73,6 +73,7 @@ Returns `status`, `ok`, the parsed `data` (or raw `text` for non-JSON responses)
 - One account at a time (`GITHUB_TOKEN`). Multiple named tokens are not implemented yet.
 - REST only; GraphQL is not wired up (use the REST equivalent).
 - `api.github.com` only; GitHub Enterprise Server is not supported.
+- The quota shown is the token's core bucket (5000 requests/hour for a personal token). Search endpoints use a separate, much smaller bucket (30 requests/minute); a `403`/`429` from search is that bucket, not the displayed one.
 - The environment fallback (`GITHUB_TOKEN` / `GH_TOKEN`) is used only when the host has no credential store.
 
 ## Layout
