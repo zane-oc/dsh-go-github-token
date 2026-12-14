@@ -35,7 +35,7 @@ The install links the directory into the profile, so do not move or delete the c
 3. Paste the token into the field and tap **Save token**. The plugin validates it with `GET /user` and stores it only when GitHub accepts it; the field is cleared afterwards and the panel shows `Connected · <login>`.
 4. Never paste the token into the chat itself — the conversation log is not the credential store.
 
-The same panel shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account, where the token is stored, and **how many REST calls are left in the current hour** (for example `4,321 / 5,000`, with the reset time). The quota comes from `GET /rate_limit`, which does not spend quota, and refreshes when you open the panel, save a token, or run **Test connection**. It also offers a confirm-protected **Clear token**. Editable panel fields need dsh-go with view v2; on an older app the panel stays read-only and says so.
+The same panel shows one of four states — `Connected`, `Token rejected`, `Saved, GitHub unreachable`, `Not set` — plus the account, where the token is stored, and **how many REST calls are left in the current hour** (for example `4,321 / 5,000`, with the reset time). The quota comes from `GET /rate_limit`, which does not spend quota, and refreshes when you open the panel, save a token, or run **Test connection**. Below the field sit **Test connection** and **Clear token**; clearing takes effect immediately, with a one-line impact warning above the buttons. Editable panel fields need dsh-go with view v2; on an older app the panel stays read-only and says so.
 
 ## Use it
 
