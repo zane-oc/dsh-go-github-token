@@ -1,0 +1,73 @@
+{
+  "name": "dsh-go-github-token",
+  "version": "0.1.0",
+  "description": "Store a GitHub token once and expose the GitHub REST API as a tool to every model and every conversation in DeepSeek Harness / dsh-go.",
+  "license": "MIT",
+  "author": "Zane Wang <unin@live.cn>",
+  "type": "module",
+  "main": "lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zane-oc/dsh-go-github-token.git"
+  },
+  "homepage": "https://github.com/zane-oc/dsh-go-github-token#readme",
+  "bugs": {
+    "url": "https://github.com/zane-oc/dsh-go-github-token/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "deepseek-harness",
+    "plugin",
+    "github",
+    "token",
+    "rest",
+    "tool"
+  ],
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "GitHub 令牌", "en": "GitHub token" },
+    "icon": "code",
+    "wants": ["draft", "clipboard"],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "save-token",
+          "label": { "zh": "GitHub 令牌", "en": "GitHub" },
+          "icon": "fork"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "open-github",
+          "label": { "zh": "令牌", "en": "Token" },
+          "icon": "fork",
+          "panel": "github"
+        }
+      ],
+      "panels": [
+        {
+          "id": "github",
+          "title": { "zh": "GitHub 令牌", "en": "GitHub token" },
+          "icon": "fork",
+          "placement": ["session.tab", "features"]
+        }
+      ]
+    }
+  }
+}
